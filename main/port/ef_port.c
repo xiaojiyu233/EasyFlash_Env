@@ -60,7 +60,7 @@ extern uint8_t device_rterm;
 
 static const ef_env default_env_set[] = {
     {"env1", (void *)&device_channel_id, 1},
-    {"env2", (void *)&device_rterm, 1},
+    // {"env2", (void *)&device_rterm, 1},
 };
 
 // extern default_env_set
