@@ -29,6 +29,7 @@
 #include <easyflash.h>
 #include <string.h>
 
+#include "resolver.h"
 #include "stm32f4xx.h"
 
 #define EF_SECTOR_CNT 8U
@@ -56,10 +57,12 @@ static const uint32_t ef_sector_size[EF_SECTOR_CNT] = {
 
 // TIPS: 定义在rsim_tasks.c
 extern uint8_t device_channel_id;
-extern uint8_t device_rterm;
+extern RSIM_RotationRelation rotation_relation;
+// extern uint8_t device_rterm;
 
 static const ef_env default_env_set[] = {
     {"env1", (void *)&device_channel_id, 1},
+    {"env2", (void *)&rotation_relation, 1},
     // {"env2", (void *)&device_rterm, 1},
 };
 
